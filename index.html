@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sahana R N — Data Analyst Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome (icons) -->
+  <script src="https://kit.fontawesome.com/a2d9b9f6d2.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --bg-1: #13130255;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --neon-cyan: #00fff0;
+      --neon-violet: #9b7bff;
+      --accent: linear-gradient(135deg,var(--neon-cyan),var(--neon-violet));
+      --glass-border: rgba(255,255,255,0.06);
+      --card-shadow: 0 8px 24px rgba(2,6,23,0.7);
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(ellipse at 10% 10%, rgba(155,123,255,0.06), transparent 10%),
+                  radial-gradient(ellipse at 90% 80%, rgba(0,255,240,0.03), transparent 10%),
+                  var(--bg-1);
+      color:#e7eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* moving subtle background particles (CSS only) */
+    .bg-animated{
+      position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55;
+      background-image: radial-gradient(circle at 10% 20%, rgba(0,255,240,0.03) 0 3px, transparent 4px),
+                        radial-gradient(circle at 80% 70%, rgba(155,123,255,0.02) 0 3px, transparent 4px);
+      background-size: 1200px 1200px, 900px 900px;
+      animation: drift 24s linear infinite;
+    }
+    @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-60px,30px)}100%{transform:translate(0,0)}}
+
+    /* Glass navigation */
+    .nav{
+      position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:30;
+      width:calc(100% - 40px);max-width:1100px;padding:10px 14px;border-radius:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);backdrop-filter:blur(8px) saturate(120%);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      box-shadow:var(--card-shadow);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      font-weight:700;font-size:18px;letter-spacing:0.6px;
+      background:var(--accent);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 0 10px rgba(155,123,255,0.06);
+    }
+
+    .nav-links{display:flex;gap:14px;align-items:center}
+    .nav-links a{color:rgba(230,240,255,0.75);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:500}
+    .nav-links a:hover{box-shadow:0 6px 18px rgba(0,255,240,0.06);border:1px solid rgba(255,255,255,0.03)}
+
+    .nav-links a::after{content:'';display:block;height:2px;background:var(--neon-cyan);width:0;transition:width .28s;border-radius:2px}
+    .nav-links a:hover::after{width:100%}
+
+    .hamburger{display:none;border:none;background:transparent;color:inherit;font-size:20px}
+
+    main{position:relative;z-index:2;padding-top:110px;max-width:1200px;margin:0 auto}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center;padding:56px 20px}
+    .hero-left{max-width:760px}
+    .hero h1{font-size:36px;margin:0 0 6px;line-height:1.02}
+    .hero .subtitle{color:rgba(200,220,255,0.7);font-weight:600;margin-bottom:12px}
+    .hero p{color:rgba(200,220,255,0.75);margin-bottom:18px}
+
+    .btn-row{display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));backdrop-filter:blur(6px);font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--neon-cyan),var(--neon-violet));color:#051018;border:none;box-shadow:0 12px 30px rgba(0,255,240,0.06)}
+
+    .hero-right{justify-self:end}
+    .profile-frame{width:320px;height:320px;border-radius:24px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);backdrop-filter:blur(8px)}
+    .profile-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:18px}
+    .profile-inner img{width:220px;height:220px;object-fit:cover;border-radius:999px;border:8px solid rgba(255,255,255,0.03);box-shadow:0 24px 60px rgba(0,0,0,0.6);}
+    .profile-glow{position:absolute;inset:auto 20px 20px auto;width:140px;height:140px;border-radius:999px;background:var(--accent);filter:blur(36px);opacity:0.5;transform:translate(20px,-20px)}
+
+    /* Section cards */
+    section{padding:48px 20px}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .glass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+
+    .card{padding:18px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(8px);box-shadow:var(--card-shadow);transition:transform .28s,box-shadow .28s}
+    .card:hover{transform:translateY(-8px) rotateX(0.6deg);box-shadow:0 20px 50px rgba(0,0,0,0.7)}
+
+    .skill-badge{display:inline-block;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);font-weight:600;margin:6px}
+
+    /* Projects */
+    .projects-filter{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .chip.active{background:linear-gradient(90deg,var(--neon-cyan),var(--neon-violet));color:#041018;border:none}
+
+    .project-card{display:flex;flex-direction:column;gap:10px}
+    .project-tools{display:flex;gap:8px;flex-wrap:wrap}
+
+    /* Contact */
+    .contact-row{display:grid;grid-template-columns:1fr 360px;gap:28px}
+    .input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* Footer */
+    footer{padding:24px 20px;text-align:center;color:rgba(200,220,255,0.6)}
+
+    /* utility */
+    .muted{color:rgba(200,220,255,0.6)}
+    .row{display:flex;gap:12px;align-items:center}
+
+    /* Animations: fade-in (for IntersectionObserver) */
+    .fade-in{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero-right{justify-self:center}
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .nav{padding-right:10px}
+      .contact-row{grid-template-columns:1fr}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-animated" aria-hidden="true"></div>
+
+  <header class="nav" role="banner">
+    <div class="brand">
+      <div class="logo">Sahana R N</div>
+      <div class="muted">Data Analyst & Embedded Systems</div>
+    </div>
+
+    <nav class="nav-links" role="navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="hamburger" aria-label="menu" id="hamburger"><i class="fa fa-bars"></i></button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Hi, I'm <span style="background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;">Sahana R N</span></h1>
+        <div class="subtitle">Electronics & Communication Engineering | Data Analyst | Embedded Systems</div>
+        <p>I’m a passionate Data Analyst with a Bachelor’s degree in Electronics and Communication Engineering. I specialize in using Python, Power BI, SQL, and Excel to turn complex data into actionable insights that drive decisions. I’m eager to apply my skills and deliver real business impact.</p>
+
+        <div class="btn-row">
+          <button class="btn primary" data-scroll="#projects">View My Work</button>
+
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile-frame card">
+          <div class="profile-inner">
+            <div class="profile-glow" aria-hidden="true"></div>
+            <!-- Replace src with your photo filename placed in 'assets' folder -->
+            <img src="img/image001.jpg" alt="Sahana R N">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title"><h2>About Me</h2><div class="muted"></div></div>
+      <div class="glass-grid">
+        <div class="card fade-in">
+          <h3>About</h3>
+          <p> I'm a hands-on Data Analyst with a background in Electronics and Communication Engineering (VTU). I love uncovering patterns hidden in data and creating visual stories that help teams make smarter decisions.</p>
+        </div>
+
+        <div class="card fade-in">
+          <h4>🎓 Education</h4>
+          <p class="muted">BE in ECE, G.M Institute of Technology, Davangere, Karnataka — 2024</p>
+        </div>
+
+        <div class="card fade-in">
+          <h4>💻 Skills</h4>
+          <div class="skill-badge">Python</div>
+          <div class="skill-badge">SQL</div>
+          <div class="skill-badge">Power BI</div>
+          <div class="skill-badge">Excel</div>
+          <div class="skill-badge">Embedded C</div>
+          <div class="skill-badge">8051</div>
+          <div class="skill-badge">Core Java</div>
+        </div>
+
+        <div class="card fade-in">
+          <h4>🧠 Certifications</h4>
+          <ul class="muted">
+            <li>Java Certification</li>
+            <li>Embedded System</li>
+            <li>"Internet of Things" workshop — G M Institute of Technology</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title"><h2>Skills & Expertise</h2><div class="muted"></div></div>
+      <div class="glass-grid">
+        <div class="card fade-in">
+          <h3>Programming & Data Analysis</h3>
+          <p>Python ,Data collection, modeling, visualization.</p>
+          <div class="project-tools">
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Embedded Systems & Electronics</h3>
+          <p>Embedded C, 8051 Microcontroller, ARM controller, ATmega328,circuit design .</p>
+          <div class="project-tools">
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Projects & Hardware</h3>
+          <p>Hardware testing, Arduino IDE projects, Blynk IoT, camera interfacing and more.</p>
+          <div class="project-tools">
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Soft Skills</h3>
+          <p class="muted">Team Collaboration • Time Management • Adaptability • Critical Thinking • Leadership • Communication</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title"><h2>Featured Projects</h2><div class="muted">A selection of work</div></div>
+
+      <div class="projects-filter">
+        <div class="chip active" data-filter="all">All</div>
+        <div class="chip" data-filter="powerbi">Power BI</div>
+        <div class="chip" data-filter="python">Python</div>
+        <div class="chip" data-filter="sql">SQL</div>
+        <div class="chip" data-filter="excel">Excel</div>
+      </div>
+
+      <div class="glass-grid">
+        <!-- Project 1 -->
+        <div class="card project-card fade-in" data-type="powerbi">
+          <h4>📊 Sales Insights Dashboard</h4>
+          <p class="muted">Interactive dashboard built in Power BI to track sales KPIs, regional performance, and product trends.</p>
+          <div class="project-tools">
+            <span class="skill-badge">Power BI</span>
+            <span class="skill-badge">DAX</span>
+          </div>
+          <a class="btn" href="#" aria-label="View project"></a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card project-card fade-in" data-type="sql">
+          <h4>🧹 E-commerce Data Cleaning & Analysis</h4>
+          <p class="muted">ETL and cleaning pipeline using SQL & Excel, combined with exploratory analysis to surface trends.</p>
+          <div class="project-tools"><span class="skill-badge">SQL</span><span class="skill-badge">Excel</span></div>
+          <a class="btn" href="#"></a>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card project-card fade-in" data-type="python">
+          <h4>🔧 Personal Portfolio Website</h4>
+          <p class="muted">Modern responsive portfolio built with HTML,React, TypeScript,and Vite. Showcases projects, resume & contact.</p>
+          <div class="project-tools"><span class="skill-badge">React</span><span class="skill-badge">TypeScript</span></div>
+          <a class="btn" href="#"></a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title"><h2>Let\'s Connect</h2><div class="muted">Have a project in mind?</div></div>
+      <div class="contact-row">
+        <form id="contactForm" class="card fade-in" onsubmit="return false;">
+          <label class="muted">Name</label>
+          <input class="input" id="name" required>
+          <label class="muted">Email</label>
+          <input class="input" id="email" type="email" required>
+          <label class="muted">Message</label>
+          <textarea id="message" rows="6" required></textarea>
+          <div style="margin-top:12px;display:flex;gap:10px;">
+            <button class="btn primary" id="sendBtn">Send Message</button>
+            <button class="btn" type="reset">Reset</button>
+          </div>
+        </form>
+
+        <div class="card fade-in">
+          <h4>Contact</h4>
+          <p class="muted">Have a project in mind or want to collaborate? Feel free to reach out!</p>
+          <div style="margin-top:12px">
+            <div class="row"><i class="fa fa-envelope"></i><span style="margin-left:8px">sahanarn78@gmail.com</span></div>
+            <div class="row" style="margin-top:8px"><i class="fa fa-phone"></i><span style="margin-left:8px">+91 8088323335</span></div>
+            <div class="row" style="margin-top:8px"><i class="fa fa-linkedin"></i><span style="margin-left:8px">linkedin.com/in/sahana-rn-110125281</span></div>
+            <div class="row" style="margin-top:8px"><i class="fa fa-github"></i><span style="margin-left:8px">github.com/sahanarn78-lang</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Sahana R N | Data Analyst Portfolio — Bridging hardware design and software development ✨
+    </footer>
+
+  </main>
+
+  <script>
+    // Smooth scroll for anchor-like buttons
+    document.querySelectorAll('[data-scroll]').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        const sel=btn.getAttribute('data-scroll');
+        const el=document.querySelector(sel);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // Mobile menu toggle (simple)
+    const hamburger=document.getElementById('hamburger');
+    hamburger.addEventListener('click',()=>{
+      const nav=document.querySelector('.nav-links');
+      if(getComputedStyle(nav).display==='none'){
+        nav.style.display='flex';nav.style.flexDirection='column';nav.style.position='absolute';nav.style.right='18px';nav.style.top='60px';nav.style.background='linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))';nav.style.padding='10px';nav.style.borderRadius='12px';
+      } else nav.style.display='none';
+    });
+
+    // IntersectionObserver for fade-in
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) {e.target.classList.add('visible'); io.unobserve(e.target)}
+      })
+    },{threshold:0.12});
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+    // Projects filter
+    document.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click',()=>{
+        document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        const f = chip.dataset.filter;
+        document.querySelectorAll('.project-card').forEach(card=>{
+          if(f==='all') card.style.display='flex';
+          else card.style.display = (card.dataset.type===f)?'flex':'none';
+        });
+      });
+    });
+
+    // Contact form basic validation + fake send
+    document.getElementById('sendBtn').addEventListener('click',()=>{
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const message=document.getElementById('message').value.trim();
+      if(!name||!email||!message){
+        alert('Please fill all fields');return;
+      }
+      // Replace with actual send logic (email API or form backend)
+      alert('Thanks '+name+" — your message was prepared to be sent. Replace alert with real backend integration.");
+      document.getElementById('contactForm').reset();
+    });
+
+    // Accessibility: keyboard close mobile menu on ESC
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape') document.querySelector('.nav-links').style.display='none';
+    });
+
+  </script>
+</body>
+</html>
